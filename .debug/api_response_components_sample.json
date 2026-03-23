@@ -1,0 +1,54 @@
+{
+  "totalCount": 1,
+  "items": [
+    {
+      "component": "https://blackduck.intranet.qualys.com/api/components/99a5e192-0f6b-409f-bc96-441e3df0cc74",
+      "componentVersion": "https://blackduck.intranet.qualys.com/api/components/99a5e192-0f6b-409f-bc96-441e3df0cc74/versions/9969dd03-c0f9-4db3-bcb1-b14cb04751c6",
+      "componentName": "open-policy-agent/opa",
+      "componentVersionName": "v0.68.0",
+      "remediationStatus": "NEW",
+      "updatedBy": {
+        "userName": "blackduckscan",
+        "firstName": "blackduck",
+        "lastName": "scan",
+        "user": "https://blackduck.intranet.qualys.com/api/users/ce57d1c1-dbda-402f-b4db-26b87abb32d3"
+      },
+      "updatedAt": "2026-02-19T17:46:57.510Z",
+      "origins": [
+        {
+          "origin": "https://blackduck.intranet.qualys.com/api/components/99a5e192-0f6b-409f-bc96-441e3df0cc74/versions/9969dd03-c0f9-4db3-bcb1-b14cb04751c6/origins/1a18d3b2-8ef5-4b88-b23a-bfad1c3af962",
+          "externalNamespace": "github",
+          "externalId": "open-policy-agent/opa:v0.68.0",
+          "remediationStatus": "NEW",
+          "updatedBy": {
+            "userName": "blackduckscan",
+            "firstName": "blackduck",
+            "lastName": "scan",
+            "user": "https://blackduck.intranet.qualys.com/api/users/ce57d1c1-dbda-402f-b4db-26b87abb32d3"
+          },
+          "updatedAt": "2026-02-19T17:46:57.510Z"
+        }
+      ],
+      "_meta": {
+        "allow": [
+          "GET"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-3775/related/CVE-2025-46569/components",
+        "links": [
+          {
+            "rel": "bom-component-version",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/components/99a5e192-0f6b-409f-bc96-441e3df0cc74/versions/9969dd03-c0f9-4db3-bcb1-b14cb04751c6"
+          }
+        ]
+      }
+    }
+  ],
+  "appliedFilters": [],
+  "_meta": {
+    "allow": [
+      "GET"
+    ],
+    "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-3775/related/CVE-2025-46569/components",
+    "links": []
+  }
+}

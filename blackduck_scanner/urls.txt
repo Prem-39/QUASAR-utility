@@ -1,0 +1,2 @@
+https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities?limit=100&offset=0
+https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities?limit=100&offset=0

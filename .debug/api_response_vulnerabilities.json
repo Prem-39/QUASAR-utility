@@ -1,0 +1,778 @@
+{
+  "totalCount": 15,
+  "items": [
+    {
+      "id": "BDSA-2025-3775",
+      "source": "BDSA",
+      "description": "Open Policy Agent (OPA) is vulnerable to code injection due to improper handling of HTTP request paths in the Data API. This could allow an attacker to manipulate policy evaluation, potentially leading to oracle attacks or erroneous policy decisions, and could also result in denial-of-service (DoS) attacks by crafting computationally expensive queries.\n\n**Note: The authoring of this BDSA has been AI-assisted. The full technical details of the vulnerability have not been independently verified by the Black Duck Cybersecurity Research Center (CyRC).**",
+      "publishedDate": "2025-05-02T08:30:54.177Z",
+      "lastModified": "2025-05-02T08:30:54.169Z",
+      "cweIds": [
+        "CWE-863",
+        "CWE-94"
+      ],
+      "overallScore": 8.6,
+      "baseScore": 9.9,
+      "temporalSubscore": 8.6,
+      "impactSubscore": 6.0,
+      "exploitabilitySubscore": 3.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H/E:U/RL:O/RC:C",
+      "severity": "HIGH",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [
+        "AI_ASSISTED"
+      ],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-3775"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-46569"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-3775/related/CVE-2025-46569/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2026-4421",
+      "source": "BDSA",
+      "description": "gRPC-Go is vulnerable to an authorization bypass issue due to improper input validation. An unauthenticated remote attacker could exploit this by supplying raw HTTP/2 frames with crafted `:path` headers, directly to the gRPC server. Successful exploitation could allow for unauthorized access and modification of RPC methods, that should otherwise be denied.",
+      "publishedDate": "2026-03-19T12:53:30.228Z",
+      "lastModified": "2026-03-19T12:53:30.220Z",
+      "cweIds": [
+        "CWE-20",
+        "CWE-285"
+      ],
+      "overallScore": 7.9,
+      "baseScore": 9.1,
+      "temporalSubscore": 7.9,
+      "impactSubscore": 5.2,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N/E:U/RL:O/RC:C",
+      "severity": "HIGH",
+      "solutionAvailable": true,
+      "workaroundAvailable": true,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2026-4421"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2026-33186"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2026-4421/related/CVE-2026-33186/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CVE-2022-28948",
+      "source": "NVD",
+      "description": "An issue in the Unmarshal function in Go-Yaml v3 causes the program to crash when attempting to deserialize invalid input.",
+      "publishedDate": "2022-05-19T20:15:10.567Z",
+      "lastModified": "2024-11-21T06:58:14.020Z",
+      "cweIds": [
+        "CWE-502"
+      ],
+      "overallScore": 7.5,
+      "baseScore": 7.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "HIGH",
+      "solutionAvailable": false,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2022-28948"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/CVE-2022-28948/components?"
+          },
+          {
+            "rel": "unmatched-related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2020-4895"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-27521",
+      "source": "BDSA",
+      "description": "Golang Crypto is vulnerable to denial-of-service (DoS) due to improper message handling using the SSH agent. A remote attacker could exploit this by supplying an unexpected `SSH_AGENT_SUCCESS` message type to the SSH client when a typed response is expected. This could cause the application to panic and terminate early.",
+      "publishedDate": "2025-11-14T16:54:11.091Z",
+      "lastModified": "2025-11-14T16:54:11.084Z",
+      "cweIds": [
+        "CWE-241"
+      ],
+      "overallScore": 6.7,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.7,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:P/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": true,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-27521"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-27521/components?"
+          },
+          {
+            "rel": "unmatched-related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-47913"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-13442",
+      "source": "BDSA",
+      "description": "Go's HTML parser is vulnerable to a denial-of-service (DoS) due to improper handling of HTML document parsing in the `inRowIM` function. This could allow an attacker to cause the parser to enter an infinite loop, potentially leading to resource exhaustion and service disruption.",
+      "publishedDate": "2025-10-08T15:24:19.300Z",
+      "lastModified": "2025-11-05T14:46:33.910Z",
+      "cweIds": [
+        "CWE-835"
+      ],
+      "overallScore": 6.5,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-13442"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-13442/components?"
+          },
+          {
+            "rel": "unmatched-related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-58190"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-1443",
+      "source": "BDSA",
+      "description": "Go JOSE is vulnerable to denial of service due to excessive memory consumption in the `strings.Split` functionality. This could allow an attacker to send numerous malformed tokens, leading to memory exhaustion and a denial of service.\n\n**Note: The authoring of this BDSA has been AI-assisted. The full technical details of the vulnerability have not been independently verified by the Black Duck Cybersecurity Research Center (CyRC).**",
+      "publishedDate": "2025-02-25T15:37:17.950Z",
+      "lastModified": "2025-02-25T15:37:17.940Z",
+      "cweIds": [
+        "CWE-770"
+      ],
+      "overallScore": 6.5,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [
+        "AI_ASSISTED"
+      ],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-1443"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-27144"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-1443/related/CVE-2025-27144/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-1486",
+      "source": "BDSA",
+      "description": "Golang OAuth2 contains a flaw where an attacker could submit a maliciously crafted token and cause excessive memory consumption, potentially resulting in a denial-of-service.",
+      "publishedDate": "2025-03-07T13:30:37.947Z",
+      "lastModified": "2025-03-07T13:30:37.938Z",
+      "cweIds": [
+        "CWE-400"
+      ],
+      "overallScore": 6.5,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-1486"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-22868"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-1486/related/CVE-2025-22868/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-1488",
+      "source": "BDSA",
+      "description": "Golang Crypto contains a flaw via SSH servers that use file transfer protocols. An attacker could complete the key exchange at a delayed speed or leave it in an incomplete state, which could result in the server reading pending content into memory, but not actually transmitting it. This could lead to a denial-of-service.",
+      "publishedDate": "2025-02-26T18:08:05.827Z",
+      "lastModified": "2025-02-26T18:08:05.819Z",
+      "cweIds": [
+        "CWE-400"
+      ],
+      "overallScore": 6.5,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-1488"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-22869"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-1488/related/CVE-2025-22869/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-1901",
+      "source": "BDSA",
+      "description": "Go is vulnerable to proxy bypass due to improper handling of IPv6 zone IDs in the `x/net/proxy` and `x/net/http/httpproxy` modules. This could allow an attacker to send requests that bypass proxy controls.",
+      "publishedDate": "2025-03-06T17:10:00.484Z",
+      "lastModified": "2025-04-25T15:56:38.582Z",
+      "cweIds": [
+        "CWE-285"
+      ],
+      "overallScore": 6.5,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-1901"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-22870"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-1901/related/CVE-2025-22870/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-2490",
+      "source": "BDSA",
+      "description": "Go is vulnerable to unexpected DOM behavior due to improper processing of certain formatted tags within the HTML tokenizer of the `x/net/html` module. This can lead to tags being placed in the wrong scope during DOM construction, which could be misinterpreted by applications processing the DOM, and be leveraged by an attacker to perform attacks such as malicious HTML injection.",
+      "publishedDate": "2025-03-28T14:48:41.603Z",
+      "lastModified": "2025-04-25T08:30:13.805Z",
+      "cweIds": [
+        "CWE-20"
+      ],
+      "overallScore": 6.5,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-2490"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-22872"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-2490/related/CVE-2025-22872/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2026-3110",
+      "source": "BDSA",
+      "description": "The Go HTTP/2 server is vulnerable to denial-of-service (DoS) due to a missing nil check in its handling of HTTP/2 frames. This could allow an attacker to send specific frames (`0x0a-0x0f`) and cause the server to panic, disrupting its operation.",
+      "publishedDate": "2026-03-02T14:46:25.557Z",
+      "lastModified": "2026-03-06T09:53:57.234Z",
+      "cweIds": [
+        "CWE-476"
+      ],
+      "overallScore": 6.5,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2026-3110"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2026-3110/components?"
+          },
+          {
+            "rel": "unmatched-related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2026-27141"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2026-1531",
+      "source": "BDSA",
+      "description": "OpenTelemetry-Go is vulnerable to path hijacking due to the use of an untrusted search path in the `ioreg` command execution within the `host_id.go` file. A local attacker could exploit this issue by modifying the content of the `PATH` environment variable in order to achieve arbitrary code execution.",
+      "publishedDate": "2026-02-04T16:24:44.714Z",
+      "lastModified": "2026-02-04T16:24:44.706Z",
+      "cweIds": [
+        "CWE-426"
+      ],
+      "overallScore": 6.1,
+      "baseScore": 7.0,
+      "temporalSubscore": 6.1,
+      "impactSubscore": 5.9,
+      "exploitabilitySubscore": 1.0,
+      "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2026-1531"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2026-24051"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2026-1531/related/CVE-2026-24051/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-13434",
+      "source": "BDSA",
+      "description": "Go Net is vulnerable to uncontrolled resource consumption due to a lack of limitations in the HTML parser. This issue could allow a remote attacker to cause a denial-of-service (DoS) condition by using maliciously crafted web content.",
+      "publishedDate": "2025-10-08T12:36:54.203Z",
+      "lastModified": "2025-10-08T12:36:54.193Z",
+      "cweIds": [
+        "CWE-400"
+      ],
+      "overallScore": 4.6,
+      "baseScore": 5.3,
+      "temporalSubscore": 4.6,
+      "impactSubscore": 1.4,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-13434"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-47911"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-13434/related/CVE-2025-47911/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-29048",
+      "source": "BDSA",
+      "description": "Golang Crypto is vulnerable to denial-of-service (DoS) due to an out-of-bounds read from improper message size handling. An attacker could exploit this by supplying a malformed constraint which could trigger a panic in a serving agent and crash the application.",
+      "publishedDate": "2025-11-20T15:05:27.208Z",
+      "lastModified": "2025-11-20T15:05:27.200Z",
+      "cweIds": [
+        "CWE-125"
+      ],
+      "overallScore": 4.6,
+      "baseScore": 5.3,
+      "temporalSubscore": 4.6,
+      "impactSubscore": 1.4,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-29048"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-47914"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-29048/related/CVE-2025-47914/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-62945",
+      "source": "BDSA",
+      "description": "SSH servers are vulnerable to denial-of-service (DoS) due to improper validation of the number of mechanisms specified in GSSAPI authentication requests. This could allow an attacker to cause unbounded memory consumption.",
+      "publishedDate": "2025-12-16T11:54:31.343Z",
+      "lastModified": "2025-12-16T11:54:31.333Z",
+      "cweIds": [
+        "CWE-770"
+      ],
+      "overallScore": 4.6,
+      "baseScore": 5.3,
+      "temporalSubscore": 4.6,
+      "impactSubscore": 1.4,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-62945"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-58181"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities/BDSA-2025-62945/related/CVE-2025-58181/components?"
+          }
+        ]
+      }
+    }
+  ],
+  "appliedFilters": [],
+  "_meta": {
+    "allow": [
+      "GET"
+    ],
+    "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerabilities",
+    "links": [
+      {
+        "rel": "dynamic-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/security-tab-component-filters?filterKey=bomComponents",
+        "name": "bomComponents",
+        "label": "Component Version"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/security-tab-component-filters?filterKey=securityRisk",
+        "name": "securityRisk",
+        "label": "Security Risk"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerability-bom-filters?filterKey=exploitAvailable",
+        "name": "exploitAvailable",
+        "label": "Exploit"
+      },
+      {
+        "rel": "range-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerability-bom-filters?filterKey=securityRiskScore",
+        "name": "securityRiskScore",
+        "label": "Overall Score"
+      },
+      {
+        "rel": "quick-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerability-bom-filters?filterKey=reachable",
+        "name": "reachable",
+        "label": "Reachable"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerability-bom-filters?filterKey=remediationType",
+        "name": "remediationType",
+        "label": "Remediation Status"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerability-bom-filters?filterKey=solutionAvailable",
+        "name": "solutionAvailable",
+        "label": "Solution"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerability-bom-filters?filterKey=bdsaTag",
+        "name": "bdsaTag",
+        "label": "Vulnerability Tags"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/67fbaa88-0df7-48ff-ba02-3c4bcef3a731/versions/eb07ec23-0755-4aa5-85af-86abe05a31e1/vulnerability-bom-filters?filterKey=workaroundAvailable",
+        "name": "workaroundAvailable",
+        "label": "Workaround"
+      }
+    ]
+  }
+}

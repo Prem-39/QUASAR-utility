@@ -1,0 +1,821 @@
+{
+  "totalCount": 16,
+  "items": [
+    {
+      "id": "BDSA-2025-4668",
+      "source": "BDSA",
+      "description": "Apache Commons BeanUtils introduced a feature to protect against access to the classloader through various mechanisms. The `declaredClass` property of Java enum objects is a vector for classloader access and not protected against by default. If an application passes property paths from an attacker directly to the `getProperty()` method of `PropertyUtilsBean`, the attacker can access the enumâs class loader via the `declaredClass` property. This can result in remote code execution (RCE).",
+      "publishedDate": "2025-05-28T15:51:31.051Z",
+      "lastModified": "2026-02-23T10:26:49.154Z",
+      "cweIds": [
+        "CWE-184",
+        "CWE-284"
+      ],
+      "overallScore": 8.5,
+      "baseScore": 9.8,
+      "temporalSubscore": 8.5,
+      "impactSubscore": 5.9,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C",
+      "severity": "HIGH",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [
+        "RCE"
+      ],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-4668"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-48734"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2025-4668/related/CVE-2025-48734/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2026-4920",
+      "source": "BDSA",
+      "description": "Spring Security is vulnerable to improper handling of HTTP response headers due to missing overrides in the `OnCommittedResponseWrapper` component. This could allow an attacker to cause the response body to be committed before the response headers are written, potentially leading to inconsistent or incomplete HTTP responses.",
+      "publishedDate": "2026-03-20T15:18:09.147Z",
+      "lastModified": "2026-03-20T15:18:09.139Z",
+      "cweIds": [
+        "CWE-693",
+        "CWE-358",
+        "CWE-524"
+      ],
+      "overallScore": 7.9,
+      "baseScore": 9.1,
+      "temporalSubscore": 7.9,
+      "impactSubscore": 5.2,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N/E:U/RL:O/RC:C",
+      "severity": "HIGH",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2026-4920"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2026-22732"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2026-4920/related/CVE-2026-22732/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2026-4914",
+      "source": "BDSA",
+      "description": "Spring Boot is vulnerable to authentication bypass due to improper handling of endpoint request matchers in the `EndpointRequest` component. This could allow an attacker to access protected application endpoints without proper authentication, potentially exposing sensitive functionality or data.\n\nAn application is only vulnerable when it combines Spring Boot Actuator with a specific configuration pattern: the application must have the Actuator dependency on its classpath and configure a custom health group (e.g., \"mygroup\") using properties like `management.endpoint.health.group.mygroup.include`. This health group must then be exposed under an additional path on the main server using a configuration such as `management.endpoint.health.group.mygroup.additional-path=server:/healthz`. The vulnerability becomes exploitable when the application also defines an endpoint requiring authentication that is located under a subpath of this additional health path (e.g., `/healthz/admin`). In this scenario, the flawed path matching logic causes the health group matcher to incorrectly match the authentication-protected endpoint, potentially allowing unauthenticated access to what should be a secured resource.",
+      "publishedDate": "2026-03-20T14:38:27.797Z",
+      "lastModified": "2026-03-20T14:38:27.791Z",
+      "cweIds": [
+        "CWE-288"
+      ],
+      "overallScore": 7.1,
+      "baseScore": 8.2,
+      "temporalSubscore": 7.1,
+      "impactSubscore": 4.2,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N/E:U/RL:O/RC:C",
+      "severity": "HIGH",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2026-4914"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2026-22731"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2026-4914/related/CVE-2026-22731/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2026-4925",
+      "source": "BDSA",
+      "description": "Spring Boot is vulnerable to authentication bypass due to improper handling of requests in the `CloudFoundry` actuator endpoint mapping. This could allow an attacker to access protected application endpoints without proper authentication.\n\n**Note:** A Spring Boot application is only vulnerable when both the Actuator and Spring Security dependencies are on the classpath. The application must have a custom endpoint that requires authentication mapped under the `CloudFoundry` actuator path (such as `/cloudfoundryapplication/admin`). This specific misconfiguration of placing application endpoints under the infrastructure actuator namespace is the key prerequisite for this vulnerability to manifest.",
+      "publishedDate": "2026-03-20T14:45:50.144Z",
+      "lastModified": "2026-03-20T14:45:50.138Z",
+      "cweIds": [
+        "CWE-288"
+      ],
+      "overallScore": 7.1,
+      "baseScore": 8.2,
+      "temporalSubscore": 7.1,
+      "impactSubscore": 4.2,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N/E:U/RL:O/RC:C",
+      "severity": "HIGH",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2026-4925"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2026-22733"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2026-4925/related/CVE-2026-22733/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CVE-2025-5222",
+      "source": "NVD",
+      "description": "A stack buffer overflow was found in Internationl components for unicode (ICU ). While running the genrb binary, the 'subtag' struct overflowed at the SRBRoot::addTag function. This issue may lead to memory corruption and local arbitrary code execution.",
+      "publishedDate": "2025-05-27T21:15:23.030Z",
+      "lastModified": "2026-01-23T11:33:07.200Z",
+      "cweIds": [
+        "CWE-120"
+      ],
+      "overallScore": 7.0,
+      "baseScore": 7.0,
+      "impactSubscore": 5.9,
+      "exploitabilitySubscore": 1.0,
+      "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "HIGH",
+      "solutionAvailable": false,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-5222"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/CVE-2025-5222/components?"
+          },
+          {
+            "rel": "unmatched-related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-4666"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2024-10900",
+      "source": "BDSA",
+      "description": "jose4j is vulnerable to denial-of-service (DoS) due to improper handling of compressed content. An unauthenticated remote attacker could exploit this by supplying a crafted JSON web encryption (JWE) token with an excessively high compression ratio. Successful exploitation could allow for a crash in the application.",
+      "publishedDate": "2025-12-18T16:50:56.817Z",
+      "lastModified": "2025-12-18T16:50:56.809Z",
+      "cweIds": [
+        "CWE-400"
+      ],
+      "overallScore": 6.7,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.7,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:P/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": true,
+      "exploitAvailable": true,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2024-10900"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2024-29371"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2024-10900/related/CVE-2024-29371/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-6881",
+      "source": "BDSA",
+      "description": "Apache Commons Lang is affected by an uncontrolled recursion vulnerability in the `ClassUtils.getClass` method. A remote attacker could exploit this flaw by providing excessively long or deeply nested input strings, leading to a StackOverflowError and resulting in a denial-of-service (DoS) condition.",
+      "publishedDate": "2025-07-14T12:54:28.815Z",
+      "lastModified": "2025-07-14T12:54:28.809Z",
+      "cweIds": [
+        "CWE-674"
+      ],
+      "overallScore": 6.5,
+      "baseScore": 7.5,
+      "temporalSubscore": 6.5,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 2,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-6881"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-48924"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2025-6881/related/CVE-2025-48924/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-48498",
+      "source": "BDSA",
+      "description": "Various lz4 Java implementations contain a out-of-bounds access flaw in the JNI \"fast\" decompressor that is based on the `LZ4_decompress_fast` API of the lz4 C library. This function is deprecated and lacks bounds checks. A remote attacker could leverage this to access unintended memory, or cause a `ArrayIndexOutOfBoundsException`on standard Java implementations.",
+      "publishedDate": "2025-12-08T15:31:39.442Z",
+      "lastModified": "2025-12-08T15:31:39.435Z",
+      "cweIds": [
+        "CWE-125",
+        "CWE-248"
+      ],
+      "overallScore": 6.4,
+      "baseScore": 7.4,
+      "temporalSubscore": 6.4,
+      "impactSubscore": 5.2,
+      "exploitabilitySubscore": 2.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": true,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-48498"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-12183"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2025-48498/related/CVE-2025-12183/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CVE-2025-8916",
+      "source": "NVD",
+      "description": "Allocation of Resources Without Limits or Throttling vulnerability in Legion of the Bouncy Castle Inc. BC Java bcpkix on All (API modules), Legion of the Bouncy Castle Inc. BC Java bcprov on All (API modules), Legion of the Bouncy Castle Inc. BCPKIX FIPS bcpkix-fips on All (API modules) allows Excessive Allocation. This vulnerability is associated with program files https://github.Com/bcgit/bc-java/blob/main/pkix/src/main/java/org/bouncycastle/pkix/jcajce/PKIXCertPathReviewer.Java, https://github.Com/bcgit/bc-java/blob/main/prov/src/main/java/org/bouncycastle/x509/PKIXCertPathReviewer.Java.\n\nThis issue affects BC Java: from 1.44 through 1.78; BC Java: from 1.44 through 1.78; BCPKIX FIPS: from 1.0.0 through 1.0.7, from 2.0.0 through 2.0.7.",
+      "publishedDate": "2025-08-13T10:15:27.563Z",
+      "lastModified": "2025-09-12T12:15:32.873Z",
+      "cweIds": [
+        "CWE-770"
+      ],
+      "overallScore": 6.3,
+      "baseScore": 6.3,
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/S:P/R:U/RE:M/U:Amber",
+      "severity": "MEDIUM",
+      "solutionAvailable": false,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS4",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-8916"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/CVE-2025-8916/components?"
+          },
+          {
+            "rel": "unmatched-related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-8573"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CVE-2020-29582",
+      "source": "NVD",
+      "description": "In JetBrains Kotlin before 1.4.21, a vulnerable Java API was used for temporary file and folder creation. An attacker was able to read data from such files and list directories due to insecure permissions.",
+      "publishedDate": "2021-02-03T16:15:13.727Z",
+      "lastModified": "2026-02-25T10:50:34.287Z",
+      "cweIds": [
+        "CWE-276"
+      ],
+      "overallScore": 5.3,
+      "baseScore": 5.3,
+      "impactSubscore": 1.4,
+      "exploitabilitySubscore": 3.9,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "severity": "MEDIUM",
+      "solutionAvailable": false,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "IGNORED"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2020-29582"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/CVE-2020-29582/components?"
+          },
+          {
+            "rel": "unmatched-related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2022-3856"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-4006",
+      "source": "BDSA",
+      "description": "Apache commons configuration fails to properly limit or sanitize certain configurations. This can result in excessive resource consumption. A remote attacker able to supply the application with such configurations or control over configuration usage (not common usage patterns) could cause a denial-of-service (DoS).\n\n**Note**: This issue only affects versions prior to the **2.x** implementation, which is not a directly compatible replacement for the **1.x** implementation. No fix for **1.x** can be expected and users are encouraged to migrate to **2.x.**.",
+      "publishedDate": "2025-05-09T14:05:27.517Z",
+      "lastModified": "2025-05-09T14:05:27.512Z",
+      "cweIds": [
+        "CWE-400"
+      ],
+      "overallScore": 5.2,
+      "baseScore": 5.9,
+      "temporalSubscore": 5.2,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 2.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": true,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-4006"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-46392"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2025-4006/related/CVE-2025-46392/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-48149",
+      "source": "BDSA",
+      "description": "lz4-java is vulnerable to information disclosure due to insufficient clearing of the output buffer in Java-based decompressor implementations. This could allow an attacker to read sensitive data from uninitialized regions of the output buffer via crafted compressed input. JNI-based implementations are not affected. `LZ4Factory.nativeInstance().safeDecompressor()` is also not affected.",
+      "publishedDate": "2025-12-08T12:08:43.979Z",
+      "lastModified": "2026-01-12T11:27:32.091Z",
+      "cweIds": [
+        "CWE-201"
+      ],
+      "overallScore": 5.2,
+      "baseScore": 5.9,
+      "temporalSubscore": 5.2,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 2.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": true,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-48149"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-66566"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2025-48149/related/CVE-2025-66566/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2026-4873",
+      "source": "BDSA",
+      "description": "Spring Framework is vulnerable to information disclosure due to improper resource handling in `ScriptTemplateView` within Spring MVC and Spring WebFlux. This could allow an attacker to access content from files outside the configured locations for script template views.\n\n**Note**: In order for the application to be vulnerable it must have a mapping for `/**` that results in view rendering where the view name is not explicitly specified.",
+      "publishedDate": "2026-03-20T14:24:00.236Z",
+      "lastModified": "2026-03-20T14:24:00.228Z",
+      "cweIds": [
+        "CWE-23"
+      ],
+      "overallScore": 5.2,
+      "baseScore": 5.9,
+      "temporalSubscore": 5.2,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 2.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2026-4873"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2026-22737"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2026-4873/related/CVE-2026-22737/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-68245",
+      "source": "BDSA",
+      "description": "Apache Log4j Core is vulnerable to missing TLS hostname verification due to improper validation of peer certificates in the `Socket Appender` functionality. An attacker could exploit this in order to intercept or redirect log traffic by exploiting an adversary-in-the-middle position and presenting a trusted certificate.",
+      "publishedDate": "2025-12-19T12:35:03.278Z",
+      "lastModified": "2026-01-27T12:22:14.576Z",
+      "cweIds": [
+        "CWE-300"
+      ],
+      "overallScore": 4.7,
+      "baseScore": 5.4,
+      "temporalSubscore": 4.7,
+      "impactSubscore": 2.7,
+      "exploitabilitySubscore": 2.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": true,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-68245"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-68161"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2025-68245/related/CVE-2025-68161/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2026-4886",
+      "source": "BDSA",
+      "description": "Spring Framework MVC and WebFlux are vulnerable to stream corruption due to improper handling of server-sent events (SSE).\n\nAn application is vulnerable when using Spring MVC's `SseEmitter` or Spring WebFlux's `ServerSentEvent` to send Server-Sent Events (SSE) to clients, and an attacker has control over values used in the SSE id or event fields. By injecting newline characters (`\\n`, `\\r`, or `\\r\\n`) into these fields, an attacker can break out of the intended SSE field and inject arbitrary SSE events (such as malicious data:, event:, or id: fields) into the stream. Plain text strings in the data field containing CR/CRLF characters are vulnerable but JSON data would be safe in the datafield as the JSON parser would would escape all newline variants properly.\nThis could allow the attacker to corrupt the SSE stream received by other users, potentially altering application state or presenting false information to victims.",
+      "publishedDate": "2026-03-20T14:29:48.575Z",
+      "lastModified": "2026-03-20T14:29:48.564Z",
+      "cweIds": [
+        "CWE-144"
+      ],
+      "overallScore": 4.2,
+      "baseScore": 4.8,
+      "temporalSubscore": 4.2,
+      "impactSubscore": 3.6,
+      "exploitabilitySubscore": 1.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N/E:U/RL:O/RC:C",
+      "severity": "MEDIUM",
+      "solutionAvailable": true,
+      "workaroundAvailable": false,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2026-4886"
+          },
+          {
+            "rel": "related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2026-22735"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2026-4886/related/CVE-2026-22735/components?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BDSA-2025-8573",
+      "source": "BDSA",
+      "description": "It was discovered that Bouncy Castle for Java was susceptible to excessive allocation issues due to a lack of an established limit on the size of the name constraints object. An attacker could exploit this by supplying crafted content in order to cause a denial-of-service (DoS) condition. \n\n**Note:** For an attack to take place the `PKIXCertPathReviewer` class must be in use by the application under attack and the class must be consuming certificate paths of unknown origin without any form of other validation.",
+      "publishedDate": "2025-08-13T13:27:49.289Z",
+      "lastModified": "2025-09-29T09:12:03.757Z",
+      "cweIds": [
+        "CWE-770"
+      ],
+      "overallScore": 3.2,
+      "baseScore": 3.7,
+      "temporalSubscore": 3.2,
+      "impactSubscore": 1.4,
+      "exploitabilitySubscore": 2.2,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L/E:U/RL:O/RC:C",
+      "severity": "LOW",
+      "solutionAvailable": true,
+      "workaroundAvailable": true,
+      "exploitAvailable": false,
+      "cvssVersion": "CVSS3",
+      "bdsaTags": [],
+      "remediationStatus": [
+        "NEW"
+      ],
+      "affectedComponentCount": 1,
+      "_meta": {
+        "allow": [
+          "GET",
+          "PUT"
+        ],
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+        "links": [
+          {
+            "rel": "vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/BDSA-2025-8573"
+          },
+          {
+            "rel": "vulnerabilities-components",
+            "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities/BDSA-2025-8573/components?"
+          },
+          {
+            "rel": "unmatched-related-vulnerability",
+            "href": "https://blackduck.intranet.qualys.com/api/vulnerabilities/CVE-2025-8916"
+          }
+        ]
+      }
+    }
+  ],
+  "appliedFilters": [],
+  "_meta": {
+    "allow": [
+      "GET"
+    ],
+    "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerabilities",
+    "links": [
+      {
+        "rel": "dynamic-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/security-tab-component-filters?filterKey=bomComponents",
+        "name": "bomComponents",
+        "label": "Component Version"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/security-tab-component-filters?filterKey=securityRisk",
+        "name": "securityRisk",
+        "label": "Security Risk"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerability-bom-filters?filterKey=exploitAvailable",
+        "name": "exploitAvailable",
+        "label": "Exploit"
+      },
+      {
+        "rel": "range-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerability-bom-filters?filterKey=securityRiskScore",
+        "name": "securityRiskScore",
+        "label": "Overall Score"
+      },
+      {
+        "rel": "quick-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerability-bom-filters?filterKey=reachable",
+        "name": "reachable",
+        "label": "Reachable"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerability-bom-filters?filterKey=remediationType",
+        "name": "remediationType",
+        "label": "Remediation Status"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerability-bom-filters?filterKey=solutionAvailable",
+        "name": "solutionAvailable",
+        "label": "Solution"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerability-bom-filters?filterKey=bdsaTag",
+        "name": "bdsaTag",
+        "label": "Vulnerability Tags"
+      },
+      {
+        "rel": "static-filter",
+        "href": "https://blackduck.intranet.qualys.com/api/projects/7a2044de-34b4-4ab3-bc88-4ba5f06578c0/versions/f9422e7f-e589-400d-981e-5cefc1e279be/vulnerability-bom-filters?filterKey=workaroundAvailable",
+        "name": "workaroundAvailable",
+        "label": "Workaround"
+      }
+    ]
+  }
+}

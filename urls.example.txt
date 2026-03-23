@@ -1,0 +1,6 @@
+# QUASAR — Example URL input file
+# One BlackDuck dashboard URL per line. Lines starting with # are ignored.
+
+https://blackduck.example.com/#/projects/my-service-a/versions/1.0.0/components
+https://blackduck.example.com/#/projects/my-service-b/versions/2.1.0/components
+https://blackduck.example.com/#/projects/my-service-c/versions/3.0.0/components
