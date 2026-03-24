@@ -17,6 +17,8 @@ class Vulnerability(BaseModel):
     severity: str = Field(default="Unknown", description="Normalized severity: Critical, High, Medium, Low, Unknown")
     vulnerability_ids: list[str] = Field(default_factory=list, description="CVE / BDSA identifiers")
     description: str = Field(default="")
+    dependency: str = Field(default="", description="Dependency type from origin API, e.g. TRANSITIVE, DIRECT")
+    source: str = Field(default="", description="Source originId from origin API path (second occurrence)")
 
     def dedup_key(self) -> str:
         """Return a deduplication key based on component + version + vulnerability IDs."""

@@ -38,41 +38,51 @@ def generate_json(result: ScanResult, output_path: str) -> str:
 # ---------------------------------------------------------------------------
 
 CSV_COLUMNS = [
-    "service",
-    "url",
     "component",
     "version",
     "group",
     "severity",
     "vulnerability_ids",
     "description",
+    "dependency",
+    "source",
 ]
 
 
 def generate_csv(result: ScanResult, output_path: str) -> str:
-    """Write the scan result to a CSV file. Returns the absolute path."""
+    """Write the scan result to a CSV file with grouped service sections. Returns the absolute path."""
     path = pathlib.Path(output_path)
     _ensure_dir(path)
 
     buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=CSV_COLUMNS, extrasaction="ignore")
-    writer.writeheader()
+    writer = csv.writer(buf, lineterminator="\n")
 
     for svc in result.services:
+        # Service title line
+        buf.write(svc.service)
+        buf.write("\n")
+
+        # Column headers for this service
+        writer.writerow(CSV_COLUMNS)
+
+        # Data rows for this service
         for vuln in svc.vulnerabilities:
-            row = {
-                "service": svc.service,
-                "url": svc.url,
-                "component": vuln.component,
-                "version": vuln.version,
-                "group": "; ".join(vuln.group),
-                "severity": vuln.severity,
-                "vulnerability_ids": "; ".join(vuln.vulnerability_ids),
-                "description": vuln.description[:500],
-            }
+            row = [
+                vuln.component,
+                vuln.version,
+                "; ".join(vuln.group),
+                vuln.severity,
+                "; ".join(vuln.vulnerability_ids),
+                vuln.description[:500],
+                vuln.dependency,
+                vuln.source,
+            ]
             writer.writerow(row)
 
-    path.write_text(buf.getvalue(), encoding="utf-8-sig")  # BOM for Excel compat
+        # Blank line after service section
+        buf.write("\n")
+
+    path.write_text(buf.getvalue(), encoding="utf-8-sig")
     logger.info("CSV report written to %s", path.resolve())
     return str(path.resolve())
 

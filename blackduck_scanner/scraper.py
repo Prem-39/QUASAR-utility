@@ -142,23 +142,78 @@ def _parse_vuln_list_item(item: dict[str, Any]) -> dict[str, Any]:
 # Component detail API → component, version, group
 # ---------------------------------------------------------------------------
 
-def _parse_component_item(comp_item: dict[str, Any]) -> tuple[str, str, list[str]]:
+def _parse_component_item(
+    comp_item: dict[str, Any], url: str,
+) -> tuple[str, str, list[str], Optional[str]]:
     """Parse a single component item from the vulnerabilities-components API.
 
-    Returns (componentName, componentVersionName, group_list).
+    Returns (componentName, componentVersionName, group_list, origin_href).
     group_list = ["externalNamespace:externalId", ...] for every origin.
+    origin_href is the link to the origin API for dependency/source data.
     """
     component = comp_item.get("componentName", "") or ""
     version = comp_item.get("componentVersionName", "") or ""
 
     group_list: list[str] = []
+    origin_href: Optional[str] = None
+
     for origin in comp_item.get("origins", []):
         ns = origin.get("externalNamespace", "") or ""
         eid = origin.get("externalId", "") or ""
+        origin_href = origin.get("origin", "") or ""
+
+        first_parts = urlparse(url).path.split("/")
+        project_id = first_parts[first_parts.index("projects") + 1]
+        version_id = first_parts[first_parts.index("versions") + 1]
+        second_parts = urlparse(origin_href).path.split("/")
+        origin_id = second_parts[second_parts.index("origins") + 1]
+        final_url = f"https://blackduck.intranet.qualys.com/api/project/{project_id}/version/{version_id}/origin/{origin_id}/dependency-paths"
         if ns and eid:
             group_list.append(f"{ns}:{eid}")
 
-    return component, version, group_list
+#         # Extract origin href from _meta.links (first one we find)
+#         if not origin_href:
+#             meta = origin.get("_meta", {})
+#             for link in meta.get("links", []):
+#                 if link.get("rel") == "origin":
+#                     href = link.get("href", "")
+#                     if href:
+#                         origin_href = href.rstrip("?")
+#                         break
+
+    return component, version, group_list, final_url
+
+
+async def _fetch_origin_details(
+    page: Page, final_url: str,
+) -> tuple[str, str]:
+    """Call the origin API and return (dependency, source).
+
+    dependency = items[0].type (e.g., "TRANSITIVE", "DIRECT")
+    source = items[0].path[1].originId (second element in path array)
+    """
+    if not final_url:
+        return "", ""
+
+    data = await _fetch_api(page, final_url)
+    if "_error" in data:
+        logger.warning("Origin API error for %s: %s", final_url, data["_error"])
+        return "", ""
+
+    items = data.get("items", [])
+    if not items:
+        return "", ""
+
+    first_item = items[0]
+    dependency = first_item.get("type", "") or ""
+
+    # Get source from the second element in path array
+    source = ""
+    path = first_item.get("path", [])
+    if len(path) >= 2:
+        source = path[1].get("originId", "") or ""
+
+    return dependency, source
 
 
 # ---------------------------------------------------------------------------
@@ -191,33 +246,38 @@ async def _fetch_api(page: Page, url: str) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 async def _fetch_component_details(
-    page: Page, components_href: str,
-) -> tuple[str, str, list[str]]:
-    """Call the vulnerabilities-components API and return (component, version, group).
+    page: Page, components_href: str, url: str,
+) -> tuple[str, str, list[str], str, str]:
+    """Call the vulnerabilities-components API and return (component, version, group, dependency, source).
 
     If the response contains multiple component items, the first is used for
     component/version and origins from ALL items are merged into group.
+    Also fetches origin API to get dependency type and source.
     """
     data = await _fetch_api(page, components_href)
     if "_error" in data:
         logger.warning("Components API error for %s: %s", components_href, data["_error"])
-        return "", "", []
+        return "", "", [], "", ""
 
     items = data.get("items", [])
     if not items:
-        return "", "", []
+        return "", "", [], "", ""
 
     # Use first item for component name / version
-    component, version, group_list = _parse_component_item(items[0])
+    component, version, group_list, final_url = _parse_component_item(items[0], url)
 
     # Merge origins from any additional component items
     for comp_item in items[1:]:
-        _, _, extra_groups = _parse_component_item(comp_item)
+        _, _, extra_groups, _ = _parse_component_item(comp_item, url)
         group_list.extend(extra_groups)
 
     # Deduplicate group list while preserving order
     group_list = list(dict.fromkeys(group_list))
-    return component, version, group_list
+
+    # Fetch origin API for dependency and source
+    dependency, source = await _fetch_origin_details(page, final_url)
+
+    return component, version, group_list, dependency, source
 
 
 async def _fetch_project_name(page: Page, vuln_url: str) -> str:
@@ -333,11 +393,13 @@ async def scrape_dashboard(page: Page, url: str, config: Config) -> tuple[list[V
         component = ""
         version = ""
         group: list[str] = []
+        dependency = ""
+        source = ""
 
         components_href = parsed["components_href"]
         if components_href:
-            component, version, group = await _fetch_component_details(
-                page, components_href,
+            component, version, group, dependency, source = await _fetch_component_details(
+                page, components_href, url,
             )
             # Save first component response for debugging
             if idx == 0:
@@ -360,6 +422,8 @@ async def scrape_dashboard(page: Page, url: str, config: Config) -> tuple[list[V
                 severity=parsed["severity"],
                 vulnerability_ids=vuln_ids,
                 description=parsed["description"],
+                dependency=dependency,
+                source=source,
             )
         )
 
