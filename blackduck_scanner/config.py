@@ -24,8 +24,7 @@ class Config:
     """Immutable application configuration."""
 
     # --- Credentials (never hardcoded) ---
-    username: str = field(default_factory=lambda: os.environ.get("BLACKDUCK_USERNAME", ""))
-    password: str = field(default_factory=lambda: os.environ.get("BLACKDUCK_PASSWORD", ""))
+    access_token: str = field(default_factory=lambda: os.environ.get("BLACKDUCK_ACCESS_TOKEN", ""))
 
     # --- Browser settings ---
     headless: bool = field(
@@ -70,16 +69,9 @@ class Config:
         default_factory=lambda: os.environ.get("BLACKDUCK_OUTPUT_DIR", "output")
     )
 
-    # --- Okta ---
-    okta_wait_timeout_ms: int = field(
-        default_factory=lambda: int(os.environ.get("BLACKDUCK_OKTA_WAIT_MS", "300000"))
-    )
-
     def validate(self) -> list[str]:
         """Return list of validation errors (empty if valid)."""
         errors: list[str] = []
-        if not self.username:
-            errors.append("BLACKDUCK_USERNAME is not set")
-        if not self.password:
-            errors.append("BLACKDUCK_PASSWORD is not set")
+        if not self.access_token:
+            errors.append("BLACKDUCK_ACCESS_TOKEN is not set")
         return errors

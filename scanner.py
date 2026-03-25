@@ -203,8 +203,8 @@ async def async_main(args: argparse.Namespace) -> int:
         for e in errors:
             console.print(f"[red]Config error: {e}[/red]")
         console.print(
-            "\n[yellow]Set BLACKDUCK_USERNAME and BLACKDUCK_PASSWORD "
-            "environment variables or in a .env file.[/yellow]"
+            "\n[yellow]Set BLACKDUCK_ACCESS_TOKEN "
+            "environment variable or in a .env file.[/yellow]"
         )
         return 1
 
