@@ -233,6 +233,7 @@ Navigate to URL → Redirect to Okta → Fill credentials → MFA push (auto-wai
           "dependency": "TRANSITIVE",
           "source": "com.protobuf.commonutil:common-util:3.2.1.0-5"
         },
+      ],
       "error": null
     }
   ]
