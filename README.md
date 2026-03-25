@@ -23,7 +23,7 @@ blackduck_scanner/
 
 ```
 URLs → Authentication (LDAP/Okta) → Dashboard Navigation → Scraping → Deduplication
-    → False-Positive Override → Report Generation (JSON + CSV + Markdown)
+     → Report Generation (JSON + CSV + Markdown)
 ```
 
 ### Technology Choice: Python + Playwright
@@ -102,7 +102,7 @@ cp .env.example .env
 
 ```bash
 # Scan from a URL file
-python scanner.py --input urls.txt --output report.json
+python scanner.py --input  blackduck_scanner/urls.txt --output report.json
 
 # Scan specific URLs directly
 python scanner.py --urls https://blackduck.example.com/#/projects/my-service/versions/1.0/components
@@ -134,49 +134,33 @@ Or use a JSON array:
 
 ```bash
 # All formats (default)
-python scanner.py --input urls.txt --format json csv md
+python scanner.py --input blackduck_scanner/urls.txt --format json csv md
 
 # JSON only
-python scanner.py --input urls.txt --format json --output output/report.json
+python scanner.py --inputblackduck_scanner/urls.txt --format json --output output/report.json
 
 # CSV only
-python scanner.py --input urls.txt --format csv
+python scanner.py --input blackduck_scanner/urls.txt --format csv
 ```
 
-### False Positive Overrides
-
-Create a JSON file mapping `component|version|group` to vulnerability IDs:
-
-```json
-{
-    "Apache log4j|2.24.3|maven:org.apache.logging.log4j:log4j-core": [
-        "CVE-2025-68161",
-        "BDSA-2025-68245"
-    ]
-}
-```
-
-```bash
-python scanner.py --input urls.txt --false-positives fp.json
-```
 
 ### Advanced Options
 
 ```bash
 # Headed mode (visible browser — useful for debugging auth)
-python scanner.py --input urls.txt --no-headless
+python scanner.py --input blackduck_scanner/urls.txt --no-headless
 
 # Increase parallelism
-python scanner.py --input urls.txt --parallel 5
+python scanner.py --input blackduck_scanner/urls.txt --parallel 5
 
 # Verbose logging
-python scanner.py --input urls.txt --verbose
+python scanner.py --input blackduck_scanner/urls.txt --verbose
 
 # Custom timeout
-python scanner.py --input urls.txt --timeout 120000
+python scanner.py --input blackduck_scanner/urls.txt --timeout 120000
 
 # Increase retries
-python scanner.py --input urls.txt --retries 5
+python scanner.py --input blackduck_scanner/urls.txt --retries 5
 ```
 
 ### Full CLI Reference
@@ -185,7 +169,7 @@ python scanner.py --input urls.txt --retries 5
 usage: scanner [-h] [--version] (--input FILE | --urls URL [URL ...])
                [--output FILE] [--format {json,csv,md,markdown} ...]
                [--headless] [--no-headless] [--parallel N] [--retries N]
-               [--timeout MS] [--false-positives FILE] [--verbose]
+               [--timeout MS] [--verbose]
 ```
 
 ---
@@ -233,20 +217,22 @@ Navigate to URL → Redirect to Okta → Fill credentials → MFA push (auto-wai
     {
       "service": "my-service",
       "url": "https://blackduck.example.com/...",
-      "scan_timestamp": "2025-03-20T12:00:00+00:00",
       "vulnerabilities": [
         {
-          "component": "Apache log4j",
-          "version": "2.24.3",
-          "group": "maven:org.apache.logging.log4j:log4j-core",
-          "severity": "Medium",
-          "vulnerability_ids": ["BDSA-2025-68245", "CVE-2025-68161"],
-          "description": "...",
-          "dependency_type": "indirect",
-          "source": "spring-boot-starter-logging",
-          "false_positive": "No"
-        }
-      ],
+          "component": "Apache Commons BeanUtils",
+          "version": "1.9.4",
+          "group": [
+            "maven:commons-beanutils:commons-beanutils:1.9.4"
+          ],
+          "severity": "High",
+          "vulnerability_ids": [
+            "BDSA-2025-4668",
+            "CVE-2025-48734"
+          ],
+          "description": "Apache Commons BeanUtils introduced a feature to protect against access to the classloader through various mechanisms. The `declaredClass` property of Java enum objects is a vector for classloader access and not protected against by default. If an application passes property paths from an attacker directly to the `getProperty()` method of `PropertyUtilsBean`, the attacker can access the enumâs class loader via the `declaredClass` property. This can result in remote code execution (RCE).",
+          "dependency": "TRANSITIVE",
+          "source": "com.protobuf.commonutil:common-util:3.2.1.0-5"
+        },
       "error": null
     }
   ]
@@ -255,7 +241,7 @@ Navigate to URL → Redirect to Okta → Fill credentials → MFA push (auto-wai
 
 ### CSV
 
-Standard CSV with columns: `service, url, component, version, group, severity, vulnerability_ids, description, dependency_type, source, false_positive, scan_timestamp`
+Standard CSV with columns: `service, component, version, group, severity, vulnerability_ids, description, dependency, source`
 
 ### Markdown
 
@@ -298,7 +284,7 @@ jobs:
           BLACKDUCK_PASSWORD: ${{ secrets.BLACKDUCK_PASSWORD }}
           BLACKDUCK_HEADLESS: 'true'
         run: |
-          python scanner.py --input urls.txt --output output/report.json --verbose
+          python scanner.py --input blackduck_scanner/urls.txt --output output/report.json --verbose
 
       - name: Upload reports
         uses: actions/upload-artifact@v4
@@ -326,7 +312,7 @@ pipeline {
         }
         stage('Scan') {
             steps {
-                sh 'python scanner.py --input urls.txt --output output/report.json --verbose'
+                sh 'python scanner.py --input blackduck_scanner/urls.txt --output output/report.json --verbose'
             }
         }
         stage('Archive') {
